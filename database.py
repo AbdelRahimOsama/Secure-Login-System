@@ -68,7 +68,6 @@ def init_db(db_file=DB_FILE):
                 )
             """)
         except Exception as exc:
-            # Another Oracle process may have created the table after our check.
             if not oracle or not exc.args or getattr(exc.args[0], "code", None) != 955:
                 raise
 
