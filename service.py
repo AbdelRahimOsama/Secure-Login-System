@@ -43,7 +43,6 @@ def register_user(username, password, db_file=DB_FILE, *, enroll=None):
 
 
 def login_user(username, password, db_file=DB_FILE, now=None, *, otp_prompt=None):
-    """Check the password before asking for a TOTP code."""
     username = username.strip()
     with user_transaction(username, db_file) as (user, save):
         if user is None:
@@ -72,7 +71,6 @@ def login_user(username, password, db_file=DB_FILE, now=None, *, otp_prompt=None
         if user["otp_locked_until"] > password_time:
             return False, "OTP locked. Try again when the OTP lock expires."
 
-    # Do not keep a database lock while the user reads their authenticator.
     if otp_prompt is None:
         return False, "Authenticator code required."
     code = otp_prompt().strip()

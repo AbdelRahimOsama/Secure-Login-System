@@ -117,7 +117,6 @@ def user_transaction(username, db_file=DB_FILE, *, lock=True):
         )
         row = cursor.fetchone()
         if row is not None and lock and oracle:
-            # Read the committed state after acquiring the row lock.
             cursor.execute(f"SELECT * FROM {table} WHERE username = :username", dict(username=username))
             row = cursor.fetchone()
         user = dict(zip((column[0].lower() for column in cursor.description), row)) if row else None

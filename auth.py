@@ -16,7 +16,6 @@ def hash_password(password: str) -> str:
 
 
 def verify_password(password: str, stored: str) -> bool:
-    """Check a login attempt against the stored string."""
     iterations, salt_hex, digest_hex = stored.split("$")
     digest = hashlib.pbkdf2_hmac(
         "sha256",

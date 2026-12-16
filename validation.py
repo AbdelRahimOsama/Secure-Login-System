@@ -1,5 +1,3 @@
-"""Input rules for usernames and passwords."""
-
 import re
 
 USERNAME_RULE = re.compile(r"^[A-Za-z0-9_]{3,20}$")

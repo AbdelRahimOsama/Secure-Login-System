@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 
 import pyotp
 
-logging.disable(logging.CRITICAL)  # keeps test runs out of security.log
+logging.disable(logging.CRITICAL)
 
 import auth
 from database import get_user, init_db
