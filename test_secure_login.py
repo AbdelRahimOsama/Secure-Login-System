@@ -220,7 +220,6 @@ class TestService(BaseTest):
         for _ in range(MAX_ATTEMPTS - 2):
             login_user("moagi", "wrong", self.db, now=1000.0)
         login_user("moagi", GOOD_PASSWORD, self.db, now=1001.0)
-        # After a success, a few more failures must not lock the account.
         for _ in range(MAX_ATTEMPTS - 1):
             ok, message = login_user("moagi", "wrong", self.db, now=1002.0)
             self.assertNotIn("locked", message.lower())
@@ -230,7 +229,7 @@ class TestService(BaseTest):
         for name in ["' OR '1'='1", "moagi' --", "moagi'; DROP TABLE users; --"]:
             ok, _ = login_user(name, "anything", self.db, now=1000.0)
             self.assertFalse(ok, name)
-        self.assertIsNotNone(get_user("moagi", self.db))  # table is still intact
+        self.assertIsNotNone(get_user("moagi", self.db))
 
 
 if __name__ == "__main__":

@@ -1,4 +1,3 @@
-
 import argparse
 import os
 import sqlite3
@@ -9,6 +8,7 @@ import oracledb
 import qrcode
 
 from database import DB_FILE, init_db
+from lab_gui import DataLab
 from service import login_user, register_user
 
 DATABASE_ERRORS = (sqlite3.Error, oracledb.Error, ValueError)
@@ -219,8 +219,20 @@ class SecureLoginApp:
         self.root.wait_window(window)
 
     def show_welcome(self, username):
-        self.show_page(f"Welcome, {username}", "You are signed in.")
-        self.add_actions("Sign out", self.show_login)
+        self.root.unbind("<Return>")
+        self.card.pack_forget()
+        self.root.geometry("920x720")
+        self.root.minsize(790, 670)
+
+        def sign_out():
+            lab.destroy()
+            self.root.minsize(460, 480)
+            self.root.geometry("500x500")
+            self.card.pack(fill="both", expand=True, padx=20, pady=20)
+            self.show_login()
+
+        lab = DataLab(self.root, username, sign_out)
+        lab.pack(fill="both", expand=True)
 
 
 def main():
